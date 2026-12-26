@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الناشرون - تطبيق مانجاوي</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary-color: #6366f1;
+            --border-color: #334155;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            margin: 0;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+        }
+        h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.75rem;
+        }
+        h2 {
+            color: #e2e8f0;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+        }
+        p, li {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+        ul {
+            padding-right: 1.5rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+        .highlight {
+            background-color: rgba(99, 102, 241, 0.1);
+            border-right: 4px solid var(--primary-color);
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1.5rem 0;
+        }
+        .footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+    
+        label { display: block; margin-top: 1rem; color: var(--text-color); }
+        input, select, textarea { width: 100%; box-sizing: border-box; padding: .6rem; margin-top: .3rem; font: inherit;
+            color: var(--text-color); background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 8px; }
+        input[type=checkbox] { width: auto; }
+        button { margin-top: 1.2rem; padding: .7rem 1.5rem; font: inherit; color: #fff; background: var(--primary-color); border: 0; border-radius: 8px; cursor: pointer; }
+        pre { direction: ltr; text-align: left; overflow-x: auto; background: var(--bg-color); padding: 1rem; border-radius: 8px; }
+        a { color: #a5b4fc; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>انشر موقعك في مانجاوي</h1>
+    <p>هذه الصفحة لأصحاب المواقع. إذا قُبل طلبك ظهر موقعك في شاشة «الناشرون» داخل التطبيق، ويضيفه القارئ بضغطة واحدة.</p>
+    <div class="highlight"><p><strong>الشرط الأساسي:</strong> أن تملك حق نشر الأعمال المعروضة: أعمالك أنت، أو أعمال مرخّصة لك كتابةً، أو أعمال في الملكية العامة. المواقع التي تنشر ترجمات أو فصولًا دون إذن أصحابها لا تُقبل.</p></div>
+
+    <h2>1. ضع ملف المصدر على موقعك</h2>
+    <p>ارفع ملف JSON على نطاقك نفسه عبر https، مثل <code dir="ltr">https://example.com/mangawy.json</code>. وجوده على نطاقك هو إثبات أنك تدير الموقع، ويمكنك تعديله أو حذفه في أي وقت.</p>
+<pre>{
+  "rights": "own",
+  "sources": [
+    {
+      "id": "example.com",
+      "name": "Example",
+      "baseUrl": "https://example.com",
+      "schemaVersion": 1
+    }
+  ]
+}</pre>
+    <p>قيمة <code>rights</code> واحدة من: <code>own</code> (أعمالك)، <code>licensed</code> (مرخّصة لك)، <code>public-domain</code> (ملكية عامة). كل العناوين في الملف يجب أن تكون على موقعك.</p>
+
+    <h2 id="apply">2. قدّم الطلب</h2>
+    <p>يفتح الزر رسالة في بريدك فيها بيانات الطلب، ولا يُرسل شيء قبل أن ترسلها بنفسك.</p>
+    <form id="applyForm">
+        <label>اسم الموقع أو الناشر <input name="الاسم" required></label>
+        <label>عنوان الموقع <input name="الموقع" type="url" dir="ltr" placeholder="https://" pattern="https://.*" required></label>
+        <label>رابط ملف المصدر على موقعك <input name="الملف" type="url" dir="ltr" placeholder="https://" pattern="https://.*" required></label>
+        <label>أساس حق النشر
+            <select name="الحق" required>
+                <option value="own">أعمالي أنا</option>
+                <option value="licensed">مرخّصة لي كتابةً</option>
+                <option value="public-domain">ملكية عامة</option>
+            </select>
+        </label>
+        <label>ما الذي يثبت ذلك؟ (روابط، أسماء أصحاب الأعمال، نوع الترخيص) <textarea name="الإثبات" rows="4" required></textarea></label>
+        <label>وصف قصير يظهر للقراء <input name="الوصف" maxlength="140"></label>
+        <label><input type="checkbox" required> أملك حق نشر كل الأعمال المعروضة على الموقع، وأوافق على الشروط أدناه.</label>
+        <button type="submit">افتح رسالة الطلب</button>
+    </form>
+
+    <h2>3. الشروط</h2>
+    <ul>
+        <li>الناشر مسؤول عن محتوى موقعه وعن صحة ما يذكره عن حقوقه.</li>
+        <li>يُراجَع كل طلب قبل ظهوره، ويمكن رفضه، وقد نطلب نسخة من الترخيص.</li>
+        <li>القبول ليس شهادة منا بملكية المحتوى، ويمكن حذف الموقع من القائمة إذا ورد بلاغ جدّي أو تغيّر محتواه.</li>
+        <li>لا يُقبل محتوى مخالف للقانون أو لسياسات Google Play.</li>
+        <li>مانجاوي لا يستضيف أي فصول؛ القارئ يتصل بموقعك مباشرة.</li>
+        <li>لطلب الحذف، راسلنا أو احذف الملف من موقعك فيتوقف التثبيت.</li>
+    </ul>
+
+    <h2 id="report">4. الإبلاغ عن ناشر</h2>
+    <p>إن كنت صاحب حق ورأيت عملك في موقع مدرج، أو لاحظت مخالفة، أرسل بلاغًا. نزيل الموقع من القائمة أثناء فحص البلاغ الجدّي.</p>
+    <form id="reportForm">
+        <label>الناشر <input name="الناشر" required></label>
+        <label>روابط المحتوى المخالف <textarea name="الروابط" rows="3" dir="ltr" required></textarea></label>
+        <label>المشكلة، وصفتك إن كنت صاحب الحق <textarea name="المشكلة" rows="4" required></textarea></label>
+        <button type="submit">افتح رسالة البلاغ</button>
+    </form>
+
+    <div class="footer"><a href="privacy_policy.html">سياسة الخصوصية</a> · <a href="mailto:tikira1000@gmail.com">tikira1000@gmail.com</a></div>
+</div>
+<script>
+    const mail = (form, subject) => form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const body = [...new FormData(form)].map(([name, value]) => name + ': ' + value).join('\r\n');
+        location.href = 'mailto:tikira1000@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+    mail(document.getElementById('applyForm'), 'طلب ناشر - مانجاوي');
+    mail(document.getElementById('reportForm'), 'بلاغ عن ناشر - مانجاوي');
+    const reported = new URLSearchParams(location.search).get('report');
+    if (reported) document.querySelector('#reportForm input').value = reported;
+</script>
+</body>
+</html>
