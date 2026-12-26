@@ -86,6 +86,8 @@
     <h2>1. ضع ملف المصدر على موقعك</h2>
     <p>ارفع ملف JSON على نطاقك نفسه عبر https، مثل <code dir="ltr">https://example.com/mangawy.json</code>. وجوده على نطاقك هو إثبات أنك تدير الموقع، ويمكنك تعديله أو حذفه في أي وقت.</p>
 <pre>{
+  "name": "Example",
+  "description": "وصف قصير يظهر للقراء",
   "rights": "own",
   "sources": [
     {
@@ -96,23 +98,13 @@
     }
   ]
 }</pre>
-    <p>قيمة <code>rights</code> واحدة من: <code>own</code> (أعمالك)، <code>licensed</code> (مرخّصة لك)، <code>public-domain</code> (ملكية عامة). كل العناوين في الملف يجب أن تكون على موقعك.</p>
+    <p><code>name</code> و<code>description</code> هما ما يراه القارئ في التطبيق. وقيمة <code>rights</code> واحدة من: <code>own</code> (أعمالك)، <code>licensed</code> (مرخّصة لك)، <code>public-domain</code> (ملكية عامة). كل العناوين في الملف يجب أن تكون على موقعك.</p>
 
     <h2 id="apply">2. قدّم الطلب</h2>
     <p>يفتح الزر رسالة في بريدك فيها بيانات الطلب، ولا يُرسل شيء قبل أن ترسلها بنفسك.</p>
     <form id="applyForm">
-        <label>اسم الموقع أو الناشر <input name="الاسم" required></label>
-        <label>عنوان الموقع <input name="الموقع" type="url" dir="ltr" placeholder="https://" pattern="https://.*" required></label>
-        <label>رابط ملف المصدر على موقعك <input name="الملف" type="url" dir="ltr" placeholder="https://" pattern="https://.*" required></label>
-        <label>أساس حق النشر
-            <select name="الحق" required>
-                <option value="own">أعمالي أنا</option>
-                <option value="licensed">مرخّصة لي كتابةً</option>
-                <option value="public-domain">ملكية عامة</option>
-            </select>
-        </label>
-        <label>ما الذي يثبت ذلك؟ (روابط، أسماء أصحاب الأعمال، نوع الترخيص) <textarea name="الإثبات" rows="4" required></textarea></label>
-        <label>وصف قصير يظهر للقراء <input name="الوصف" maxlength="140"></label>
+        <label>رابط ملف المصدر على موقعك <input name="الملف" type="url" dir="ltr" placeholder="https://example.com/mangawy.json" pattern="https://.*" required></label>
+        <label>ما يثبت حقك في النشر (سطر أو رابط) <input name="الإثبات" required></label>
         <label><input type="checkbox" required> أملك حق نشر كل الأعمال المعروضة على الموقع، وأوافق على الشروط أدناه.</label>
         <button type="submit">افتح رسالة الطلب</button>
     </form>
